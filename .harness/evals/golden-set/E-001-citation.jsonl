@@ -1,0 +1,1 @@
+{"id":"E-001","type":"citation","prompt":"Describe the architecture of the super harness.","expected":"The super harness is not a stack. It is abstractions: execution layer, evals, hooks, contract zones, playbooks, scripts, hooks, CI, adapters. Six planes: Access, Control, Context, Tools, Observability, Security.","source":"AGENTS.md"}

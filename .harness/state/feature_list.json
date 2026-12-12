@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "id": "feature-001",
+      "title": "Example: first feature delivered through the SDD cycle",
+      "status": "new",
+      "spec": null,
+      "playbook": "01",
+      "acceptance_criteria": [
+        "spec written from .harness/templates/spec.md",
+        "bash scripts/verify.sh exits 0"
+      ],
+      "updated_at": "2026-12-12"
+    }
+  ]
+}

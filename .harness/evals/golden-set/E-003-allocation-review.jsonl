@@ -1,0 +1,1 @@
+{"id":"E-003","kind":"allocation-review","input":{"intent":"distribute transactions across partners","spec":"level 1","context":"text containing the distribution"},"expected":{"verdict":"pass","checklist":["recipients are named","amounts add up","no self-transfer to credit","no PII"],"notes":"checks the distribution, not code generation"}}

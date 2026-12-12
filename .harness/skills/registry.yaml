@@ -1,0 +1,57 @@
+# Skills registry (placeholder schema)
+#
+# A skillset is a versioned bundle of skills for a role. Delivery mirrors
+# the skills hub/registry pattern, kept abstract: a hub holds the
+# canonical skills; at session start the local copy's version is checked
+# against the registry and a newer version is pulled. Concrete hub/transport
+# is an adapter concern — this file owns only the contract.
+#
+# Tiers:
+#   must-have - delivered to every project of the role, auto-synced on version bump
+#   optional  - adopted per project decision, version pinned in the project
+#
+# Applicability: a skillset applies by default to its role everywhere;
+# exceptions (infrastructure, high-load, experimental services) are listed
+# explicitly with a justification, never silent.
+
+skillsets:
+  - name: senior-engineer
+    role: backend
+    applies_when: all backend services
+    exceptions:
+      - scope: infrastructure services
+        justification: platform tooling, not product backend <decision-link>
+    skills:
+      - name: automation-review
+        tier: must-have
+        version: "1.0.0"
+      - name: codebase-study
+        tier: optional
+        version: "0.1.0"   # templates subset; full skill adoption is a project decision
+
+  - name: workflow-skills
+    role: any-engineering
+    applies_when: projects adopting the grill-to-issues workflow
+    external: true   # bodies not vendored; install the upstream skills pack into the tool
+    skills:
+      - { name: prototype, tier: optional, version: "external" }
+      - { name: write-a-prd, tier: optional, version: "external" }
+      - { name: kanban, tier: optional, version: "external" }
+      - { name: improve-codebase-architecture, tier: optional, version: "external" }
+      - { name: write-a-skill, tier: optional, version: "external" }
+
+  - name: core-procedures
+    role: any-engineering
+    applies_when: all projects using this scaffold (tracked bodies in this repo)
+    skills:
+      - { name: gatekeeper, tier: must-have, version: "1.0.0" }
+      - { name: grill, tier: optional, version: "1.0.0" }
+      - { name: research-cache, tier: optional, version: "1.0.0" }
+      - { name: do-work-lite, tier: optional, version: "1.0.0" }
+      - { name: router, tier: optional, version: "1.0.0" }
+
+# Per-project overrides (filled in the project's copy of this file):
+# overrides:
+#   - skill: automation-review
+#     tier: optional        # downgrade must-have with justification
+#     reason: <why>

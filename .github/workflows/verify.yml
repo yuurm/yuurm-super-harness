@@ -1,0 +1,35 @@
+name: verify
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: generator smoke test (generated project must pass its own gates)
+        run: python3 tools/test_harness_init.py
+
+      - name: harness_checks unit tests (validator negative paths)
+        run: python3 tools/test_harness_checks.py
+
+      - name: verify
+        run: bash scripts/verify.sh
+
+      - name: check-policy
+        run: bash scripts/check-policy.sh
+
+      - name: eval
+        run: bash scripts/eval.sh
+
+      - name: cost-report
+        run: bash scripts/cost-report.sh

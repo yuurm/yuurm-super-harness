@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+msg_file="${1:-}"
+if [[ ! -f "$msg_file" ]]; then
+  echo "usage: hooks/commit-msg <msg-file>"
+  exit 1
+fi
+
+msg="$(cat "$msg_file")"
+
+# Expected format: <type>(<scope>): <subject>
+# Type must start with a letter and can contain letters/digits/hyphens.
+# Scope is optional, inside parentheses.
+# After the colon there must be a space and a subject.
+if [[ "$msg" =~ ^[A-Za-z][A-Za-z0-9-]*(\([A-Za-z0-9_-]+\))?:[[:space:]] ]]; then
+  echo "commit-msg: ok"
+  exit 0
+fi
+
+echo "commit-msg: bad format - expected <type>(<scope>): <subject>"
+exit 1

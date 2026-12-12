@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Pre-push: full gate set (same entry points as CI).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bash scripts/verify.sh
+bash scripts/check-policy.sh
+bash scripts/eval.sh
+echo "pre-push: PASS"
