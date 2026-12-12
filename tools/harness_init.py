@@ -138,7 +138,7 @@ files are thin adapters onto this file, not parallel rule sets.
 
 ## Project facts (fill in)
 
-- **Stack**: <languages/frameworks — concrete choices belong here and in adapters, not in .harness/knowledge>
+- **Stack**: <languages/frameworks — concrete choices belong here and in adapters, not in .harness/contracts/>
 - **Build/test commands**: <...>
 - **Boundaries**: <paths the agent may write; risky operations needing approval>
 
@@ -148,7 +148,7 @@ files are thin adapters onto this file, not parallel rule sets.
 - Playbooks: `.harness/playbooks/01-spec` .. `08-finops`
 - Templates: `.harness/templates/` (intent, spec, plan, task, review)
 - State: `.harness/state/feature_list.json` + `session-handoff.md` — update in the same change as the work
-- Adapters: `adapters/` — concrete tools/models live there, never in contract zones
+- Adapters: `.harness/adapters/` — concrete tools/models live there, never in contract zones
 
 ## Commands (identical in editor, pre-commit, CI)
 
