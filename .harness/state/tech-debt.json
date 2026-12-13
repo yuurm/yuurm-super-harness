@@ -103,6 +103,18 @@
         "contracts/retrieval-pipeline.md",
         "TD-001"
       ]
+    },
+    {
+      "id": "TD-009",
+      "title": "Resolve codebase-study templates provenance and license record",
+      "area": "licenses",
+      "status": "open",
+      "priority": "next",
+      "research_question": "What is the upstream license of the vendored codebase-study templates subset, and can its text be recorded — or must the templates be rewritten own-authored?",
+      "trigger": "before any external distribution of the scaffold",
+      "linked": [
+        "contracts/licenses.md"
+      ]
     }
   ]
 }
