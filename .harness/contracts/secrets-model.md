@@ -29,6 +29,28 @@ accessed by adapters. Config files hold *references*, never values
   unauthenticated; everything else requires an authenticated caller
   (caller-context.md).
 
+## Secretless sandbox access
+
+When agent code runs inside a sandbox (Z2), the sandbox must never hold
+the real secret [DOC][ARCH]:
+
+- The agent receives **placeholder credentials**; the real value stays in
+  the trusted parent (outside every sandbox read/write grant) and is
+  attached by an egress proxy only on requests to exact allowlisted
+  host/route pairs. Listing the egress route is part of granting the
+  credential — no route, no attachment.
+- **Deny-by-default environment inheritance**: the child process gets a
+  minimal declared base plus explicitly named passthrough variables.
+  Ambient host credentials must not leak into the sandbox by inheritance;
+  every needed variable is declared per agent, and the declaration is
+  auditable.
+- Proxied credentials are **short-lived and refreshable** by the parent
+  (token brokers on sockets, refreshed before expiry); placeholders stay
+  constant while values rotate underneath.
+- A sandbox that cannot enforce this shape for a requested credential
+  fails closed at launch instead of falling back to handing over the
+  real secret.
+
 ## Adapter contract
 
 - Adapter provides a secret store interface.

@@ -44,6 +44,33 @@ with any fleet meta-harness and with none (headless single-harness runs):
   live session without restarting it; steering is an auditable event,
   not a side channel.
 
+## Policy stacking and verdicts
+
+Meta-layer policies compose across three ownership levels [DOC][ARCH]:
+
+| Level | Owner | Scope |
+|---|---|---|
+| Server / fleet | platform admin | every session on the fleet |
+| Agent definition | agent developer | every run of this agent (template `agent-definition.yaml`) |
+| Session | session user | this run only; may only *tighten* |
+
+Verdict algebra is order-independent: **DENY > ASK > ALLOW**, and any
+DENY wins regardless of level or declaration order; ASK pauses for an
+approver and becomes ALLOW only on approval. A lower level may add
+restrictions, never loosen a higher level's DENY — loosening is an
+owner decision at that level (two improvement loops). Two policy shapes
+worth standardizing [DOC]:
+
+- **Budgets as downgrade gates**, not cliff stops: soft thresholds ASK
+  once per crossing; at the hard cap, expensive model tiers are blocked
+  while cheaper tiers keep working, so overspend steers routing instead
+  of killing the session.
+- **Launch-time confinement policies**: sandbox shape is decided by
+  policy before spawn, and a harness that cannot enforce the requested
+  confinement must fail closed at launch with an explicit
+  unsupported-operation error — proceeding unconfined "because the
+  adapter cannot" is a silent policy bypass.
+
 ## Classifying every control: guides and sensors
 
 Every meta-level control is located on two axes [DOC]:

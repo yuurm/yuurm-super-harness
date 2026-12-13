@@ -1,0 +1,48 @@
+# Portable agent definition (template)
+#
+# One definition, any underlying harness: swap executor.harness / model_tier
+# without touching prompt, tools, or policies (contracts/meta-harness.md).
+# Concrete harness ids and model names belong to the project adapter,
+# never to this template. Fill from contracts/meta-harness.md.
+
+name: example-agent
+instructions: AGENTS.md        # or inline prompt: <agent-owned instructions>
+
+executor:
+  harness: <adapter-harness-id>   # resolved via .harness/adapters/
+  model_tier: balanced            # routing.yaml tier, not a concrete model
+
+tools:
+  # function: local callable; schema derived from its signature (no hand-written parallel schema)
+  example_fn:
+    type: function
+    callable: <module>.<callable>
+  # mcp: external tool server (allowlisted per routing.yaml policy)
+  example_mcp:
+    type: mcp
+    url: <https://mcp.example.invalid/>
+  # agent: sub-agent the supervisor may delegate to; tools: inherit | <subset>
+  reviewer:
+    type: agent
+    prompt: Review the diff against the task contract; never edit code.
+    tools: inherit
+
+# Policy stacking (contracts/meta-harness.md): server < agent < session in
+# authority to tighten; verdicts compose DENY > ASK > ALLOW, any DENY wins.
+policies:
+  ask_before_shell:
+    type: approval                 # ASK before OS/shell tools
+  max_tool_calls: { type: limit, limit: 50 }
+  budget:
+    type: cost_budget              # <= soft thresholds ASK once; hard cap = downgrade gate to cheaper tier
+    max_cost: <amount>
+    soft_thresholds: [<amount>]
+
+sandbox:
+  type: <platform-backend>         # omit = platform default; "none" only for trusted local dev
+  write_paths: ["."]
+  allow_network: false
+  egress_rules: []                 # exact host/route allowlist when network is needed
+  # credential_proxy: secrets never enter the sandbox; the trusted parent
+  # attaches them on egress to allowlisted hosts (contracts/secrets-model.md)
+  env_passthrough: []              # deny-by-default: name every inherited var explicitly
