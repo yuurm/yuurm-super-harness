@@ -16,6 +16,26 @@ Adapters are thin layers between the super-harness and concrete tools or models.
 - Adapters are pluggable, not hard-wired.
 - Placeholder: replace with your own implementation.
 
+## Adapter conformance bench
+
+Every adapter earns its capabilities by measurement, not by its README
+[ARCH]. Maintain a capability matrix per adapter, probed by a bench run
+pinned to adapter + harness + model versions:
+
+- headless run completes and returns artifacts;
+- session resume after kill (execution layer durability);
+- tool schema generated from signatures, invalid calls refused;
+- sub-agent delegation with inherited constraints;
+- policy verdicts surfaced (ASK pauses, DENY blocks) — never bypassed
+  by the underlying harness's own permission mode;
+- sandbox confinement actually enforced, or explicit
+  unsupported-operation refusal (meta-harness.md);
+- trace fields emitted (model/harness versions, contract hash).
+
+A claimed capability with no bench evidence is [UNVERIFIED] in the tool
+registry. Re-run the bench on every harness or adapter version bump —
+capabilities drift silently between releases.
+
 ## List
 
 - `.harness/adapters/claude-code/` — Claude Code.
