@@ -128,6 +128,102 @@ Info about needed skills lives in the gate, not only in prose:
 - Adding a new skill without an eval case is a gate failure by design:
   an unevaluated procedure is a declaration, not a capability.
 
+## Quality score (only after gates)
+
+Two-stage verdict: stage 1 = binary hard gates (any fail = refuse,
+regardless of the rest); stage 2 = quality score, computed only after all
+gates pass — safety and domain invariants cannot be compensated by a high
+score. Functional correctness is NOT scored (gates already cover it).
+
+Starting weights hypothesis (calibration is its own decision, R8-class):
+
+| Criterion | Weight |
+|---|---|
+| Test quality (mutation score) | 25% |
+| Architecture | 25% |
+| Maintainability | 20% |
+| Execution efficiency (cost/time/tool calls) | 10% |
+| Documentation | 10% |
+| Change size/simplicity | 10% |
+
+Judge-scored criteria (architecture, docs) must not dominate: they are
+LLM-judged with humans. Threshold stays uncalibrated until measured on
+human-labeled good/bad results.
+
+## Repeated runs (pass@k / pass^k)
+
+One green run proves nothing. Run each case n times (n > k); with c
+successes of n: `pass@k = 1 − C(n−c,k)/C(n,k)`, `pass^k = C(c,k)/C(n,k)`.
+For banking invariants the deciding metric is **pass^k** (stability),
+not pass@k (eventually succeeds). Also measure spread of cost, time, and
+tool-call counts — variance is a finding, not noise.
+
+## Hold-out isolation
+
+Hold-out is a protected eval-layer resource. Executor, Planner, Retro and
+Improvement agents receive NO hold-out contents, inputs, expected results,
+detailed diffs/traces, or diagnostic messages that could reconstruct hidden
+cases. System Retro gets aggregates only (run counts, pass/fail totals,
+versions, pre-agreed category breakdowns). Detailed results: Eval
+Maintainer only; hold-out runs as a separate protected process and never
+feeds automatic instruction generation. This is Goodhart protection:
+otherwise the harness overfits to known tests. Rotate hold-out
+periodically; cases used for diagnostics graduate into Regression.
+
+## Anti-reward-hacking (executor)
+
+- Test edits are heightened-control: deleting checks, disabling tests,
+  softening asserts without an explicit contract record = refusal.
+  New tests are allowed inside the contract; test-infra changes are
+  verified independently of the executor.
+- Mutation testing (e.g. PIT-class) measures real test quality: mutation
+  coverage, killed/survived mutants, delta vs baseline; threshold by
+  module type, calibrated.
+- Contract SHA-256 in trace (contract cannot move mid-run); tests that
+  must pass run from the repository version outside the agent's reach,
+  bound to a concrete commit SHA.
+- Separation of roles: the code author cannot approve their own diff,
+  edits to their own tests, graders, eval datasets, policy engine, or
+  security controls. Each decision has a distinct authorized subject.
+
+## Independence of verification
+
+Executor, reviewer, and judge are different model families or different
+harnesses. The reviewer receives contract + diff + tests + gate results —
+never the executor's report. The judge is calibrated against human scores;
+drift beyond threshold disables its verdict. The Verifier is deterministic
+CI checks, not an LLM agent.
+
+## Two improvement loops
+
+|  | Prompt-level | Infra-level |
+|---|---|---|
+| Changes | skills, AGENTS.md, contract templates, docs | sandbox, timeouts, cost limits, policy, graders, runners, worktree logic, MCP tools |
+| Prepares | Improvement Agent, as a PR | agent files a ticket with analysis + proposal only |
+| Approves | module owner, after capability + regression evals | Platform + Security owners; humans implement and review |
+| Constraint | hold-out results only as aggregates | auto-allowed: tightening only; loosening limits/policies = owner decision |
+
+An agent must never change graders, hold-out, policy, its own rights, its
+own pipeline, or publish a harness version. Enforced via CODEOWNERS,
+branch protection, and required CI checks — not by prompt promises.
+
+## Harness releases
+
+One change = one version, else attribution of improvement/regression is
+impossible. Order: version everything → regression dataset check →
+security-scenario check → canary on a limited task subset → compare vs
+previous version (errors, cost, time, quality) → expand or rollback.
+Gate failure on canary = automatic rollback. Version is recorded in the
+registry and in every trace.
+
+## Value metrics & stop rule
+
+Baseline: developer with an agent but without this harness. Metrics:
+accepted-without-rework share, human review minutes per task, full task
+cost (model + runner + CI + review), gate-caught defects, defects found
+after acceptance, pass^k stability. **Stop rule: if reviewing agent output
+costs more than manual development, stop or re-scope the project.**
+
 ## Report
 
 Per-case results + aggregate pass rate written as an artifact; CI/pre-push
