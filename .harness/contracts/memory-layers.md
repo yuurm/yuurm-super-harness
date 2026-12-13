@@ -49,6 +49,58 @@ loading it whole (progressive disclosure, `skills/README.md`).
 - Session end ritual: write `session-handoff.md`, update feature statuses,
   record verify outcome (codebase-study skill).
 
+## Context rot and the attention budget
+
+Longer context is not uniformly usable context [DOC]: measured across
+many models, output quality degrades as input grows — well before the
+window is full — and degrades faster when the needed fact only
+semantically (not lexically) matches the query, and faster still when
+topically-similar distractors are present. Irrelevant bulk hurts;
+near-miss content hurts more. Consequences for the builder:
+
+- **Tokens are priced in attention, not only in currency**: every layer
+  competes for a finite attention budget. The budget table below is a
+  quality instrument, not just a cost one.
+- **Focused beats full**: handing the model only the relevant slice
+  outperforms handing it everything "to be safe" (relevant-only input
+  vs full-history input is a measured, large gap). Retrieval quality is
+  a reasoning-quality lever, not a convenience.
+- **Right altitude**: instructions sit between brittle hardcoded
+  branches and vague guidance that assumes shared context. Start from
+  the minimal prompt that works on the strongest available tier, then
+  add instructions/examples against *observed* failure modes only.
+- **Examples are canonical, not exhaustive**: a small set of diverse,
+  representative examples beats a laundry list of edge cases stuffed
+  into the prompt.
+
+## Compaction, clearing, notes, resets
+
+Four distinct tools for long horizons — pick by failure mode, not habit:
+
+- **Tool-result clearing** (cheapest, safest): once a tool result has
+  been consumed deep in history, drop the raw payload and keep the
+  decision it fed. Raw outputs aging in place are pure rot.
+- **Compaction** (summarize in place, same agent continues): tune the
+  summarizer prompt on real traces — first maximize *recall* (lose no
+  decision, bug, or detail), then iterate for precision. Over-aggressive
+  compaction silently deletes context whose value appears later.
+- **Context reset** (fresh window + structured handoff artifact): the
+  cure for the failure compaction cannot fix — an agent wrapping up
+  prematurely as the window fills ("context anxiety"), or coherence
+  decaying in a dirty window. Cost: the handoff artifact must carry
+  full state; orchestration and tokens are spent per reset. The
+  session-start ritual in execution/README.md is the reset entry point.
+- **Structured notes outside the window**: durable, machine-readable
+  notes (state layer) written during work and reloaded after resets —
+  progress tallies, decisions, maps. Notes beat chat history because
+  they are curated by the writer at write time, not excavated later.
+
+Just-in-time loading complements all four: keep lightweight references
+(paths, ids, queries) resident and fetch content on demand; names,
+folder structure, and timestamps are themselves signal. A small stable
+map loaded upfront plus just-in-time exploration (hybrid) is the
+default shape; full upfront preload is the exception needing evidence.
+
 ## Where knowledge lives: skill vs project memory
 
 Placement rule — ask "does this hold for every service, or only this one?":

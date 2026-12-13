@@ -141,6 +141,33 @@ above decides whether each earns its complexity):
   insufficient → re-query with reformulated terms or refuse, never inject
   irrelevant context hoping the model copes.
 
+## Compiled synthesis layer (wiki pattern) — with its measured limits
+
+An alternative to query-time retrieval over raw sources: maintain a
+persistent, interlinked synthesis layer **compiled at ingest time**
+(entity/concept pages updated per source, an index catalog, an
+append-only log; operations ingest / query / lint). Knowledge then
+compounds instead of being re-derived per question [DOC].
+
+Measured caveat, decisive for enterprise use [DOC]: compilation drops
+detail. On precise questions (exact figures, footnote values, table
+lookups) a compiled-only layer underperforms direct retrieval over raw
+sources, sometimes badly; the synthesis works as a **map** (which pages,
+which claims, which sources) far better than as the answer itself.
+Rules that follow:
+
+- Raw sources stay immutable and authoritative; the synthesis layer
+  cites them and never replaces them.
+- Precise values stay in source files (tables, data files) linked from
+  pages — pages carry interpretation, decisions, and what was ruled
+  out; numbers are read, not summarized.
+- Query path: synthesis for orientation and cross-source questions,
+  raw retrieval for exact facts — hybrid, selected by the eval set.
+- The layer earns its ingest/maintenance cost only if evals show the
+  saving; measure wiki-only vs wiki+sources vs direct retrieval on the
+  same question set before adopting. Lint passes (contradictions,
+  orphans, stale claims) are part of the operating cost.
+
 ## Pipeline rules
 
 - Retrieval is on-demand, scoped, isolated by source/provenance, compressed.
