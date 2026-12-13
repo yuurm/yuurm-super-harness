@@ -8,7 +8,7 @@ obligations follow. Unknown license = not taken, until verified.
 
 | Component | License | Taken? | Obligations / notes |
 |---|---|---|---|
-| This scaffold (contracts, playbooks, templates, scripts, own skills: gatekeeper, grill, research-cache, do-work-lite, router, automation-review) | Internal use — proprietary (root `LICENSE`); sole copyright holder: Yuurm (2026) | — (own content) | No external distribution without owner permission. Sole ownership means the license may be changed or granted anew at any time without third-party consent — record any such change here with date |
+| This scaffold (contracts, playbooks, templates, scripts, own skills: gatekeeper, grill, research-cache, do-work-lite, router, automation-review) | MIT (root `LICENSE`); sole copyright holder: Yuurm (2026) | — (own content) | Copyright + license notice must accompany copies or substantial portions. Sole ownership means the license may be changed at any time without third-party consent — record any such change here with date. The MIT grant covers own content only; third-party rows below keep their own terms |
 | `codebase-study` skill templates subset | **[UNVERIFIED]** — no LICENSE/NOTICE file in repo | Vendored templates subset | Provenance unrecorded in-repo; resolve before any external distribution (state/tech-debt.json TD-009) |
 | Workflow skills pack (external pointers in skills/registry.yaml) | Upstream terms apply at install site | No — pointers only (`external: true`) | Adopting a body into this repo requires a registry row + attribution in the same change |
 | Superpowers skill pack (adapter tier) | Upstream terms apply at install site | No — pointer only, not vendored | Same adoption rule as above |

@@ -100,4 +100,4 @@ per project.
 - No fake-green checks: gates fail loudly (missing python, violations).
 - No mock baseline; holdout stays separate from the golden set.
 
-License: internal use.
+License: MIT (see `LICENSE`; sole copyright holder Yuurm, 2026). Third-party component terms are recorded in `.harness/contracts/licenses.md`.

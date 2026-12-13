@@ -110,4 +110,6 @@ These references are sources for abstractions and trends, not for copying a stac
 
 ## License
 
-Internal use.
+MIT (root `LICENSE`; sole copyright holder Yuurm, 2026). Per-component license records and vendoring rules:
+`.harness/contracts/licenses.md` (root `LICENSE` travels into
+generated projects).
