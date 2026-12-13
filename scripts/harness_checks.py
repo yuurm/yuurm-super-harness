@@ -46,6 +46,8 @@ REQUIRED_PATHS = [
     ".harness/contracts/meta-harness.md",
     ".harness/contracts/domain-wiki.md",
     ".harness/contracts/domain-facts.json",
+    ".harness/contracts/navigation.md",
+    ".harness/contracts/navigation.json",
     ".gitlab-ci.yml",
     ".harness/contracts/secrets-model.md",
     ".harness/contracts/publish-gate.md",
@@ -88,12 +90,15 @@ REQUIRED_PATHS = [
 JSON_FILES = [
     ".harness/state/feature_list.json",
     ".harness/contracts/domain-facts.json",
+    ".harness/contracts/navigation.json",
     ".harness/state/tech-debt.json",
 ]
 
 FEATURE_STATUSES = {"new", "spec", "plan", "implement", "verify", "done", "blocked", "failed"}
 
 FACT_STATUSES = {"DOC", "POC", "UNVERIFIED", "ARCH"}
+
+NAVIGATION_KINDS = {"navigator", "index", "map", "codegraph"}
 
 TECH_DEBT_STATUSES = {"open", "in-progress", "done", "waived"}
 TECH_DEBT_PRIORITIES = {"now", "next", "later"}
@@ -258,6 +263,38 @@ def validate_tech_debt(data, failures: list[str]) -> int:
     return len(items)
 
 
+def validate_navigation(data, root: Path, failures: list[str]) -> int:
+    """Schema for .harness/contracts/navigation.json (contracts/navigation.md).
+
+    Ids unique, kinds valid, and every entry path must exist under root:
+    a dead pointer in the navigator layer is rot the gate catches before
+    an agent trusts it mid-task.
+    """
+    entries = (data or {}).get("entries")
+    if not isinstance(entries, list):
+        failures.append("navigation.json: 'entries' must be a list")
+        return 0
+    seen: set[str] = set()
+    for i, e in enumerate(entries):
+        loc = f"navigation.json: entries[{i}]"
+        if not isinstance(e, dict):
+            failures.append(f"{loc}: must be an object")
+            continue
+        for field in ("id", "path", "kind"):
+            if field not in e:
+                failures.append(f"{loc}: missing '{field}'")
+        eid = e.get("id", "")
+        if eid in seen:
+            failures.append(f"{loc}: duplicate entry id {eid!r}")
+        seen.add(eid)
+        if e.get("kind") not in NAVIGATION_KINDS:
+            failures.append(f"{loc} ({eid}): kind {e.get('kind')!r} not in {sorted(NAVIGATION_KINDS)}")
+        p = e.get("path", "")
+        if p and not (root / p).exists():
+            failures.append(f"{loc} ({eid}): path {p!r} does not exist (dead pointer)")
+    return len(entries)
+
+
 # --------------------------------------------------------------------------
 # verify
 # --------------------------------------------------------------------------
@@ -306,6 +343,10 @@ def check_verify(root: Path) -> int:
     print("==> verify: tech-debt schema")
     n_debt = validate_tech_debt(parsed.get(".harness/state/tech-debt.json"), failures)
     print(f"tech-debt: {n_debt} items schema-valid (errors listed below, if any)")
+
+    print("==> verify: navigation index schema")
+    n_nav = validate_navigation(parsed.get(".harness/contracts/navigation.json"), root, failures)
+    print(f"navigation: {n_nav} entries schema-valid (errors listed below, if any)")
 
     print("==> verify: no fake-pass markers in gate scripts")
     for rel in ("scripts/verify.sh", "scripts/check-policy.sh", "scripts/eval.sh", "scripts/cost-report.sh", "scripts/verify.ps1"):

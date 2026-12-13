@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {"id": "nav-constitution", "path": "AGENTS.md", "title": "Root constitution and current-status inventory", "kind": "navigator"},
+    {"id": "nav-brain", "path": ".harness/AGENTS.md", "title": "Knowledge-base constitution (zones, contracts, playbooks)", "kind": "navigator"},
+    {"id": "nav-contracts", "path": ".harness/contracts/meta-harness.md", "title": "Meta-harness contract: layer model, policies, guides/sensors", "kind": "index"},
+    {"id": "nav-facts", "path": ".harness/contracts/domain-facts.json", "title": "Verified domain facts registry", "kind": "index"},
+    {"id": "nav-debt", "path": ".harness/state/tech-debt.json", "title": "Tech-debt and future-research backlog", "kind": "index"},
+    {"id": "nav-state", "path": ".harness/state/feature_list.json", "title": "In-flight feature state (SDD cycle)", "kind": "index"},
+    {"id": "nav-skills", "path": ".harness/skills/registry.yaml", "title": "Skills registry (core tracked, external pointers)", "kind": "index"},
+    {"id": "nav-routing", "path": ".harness/contracts/routing.yaml", "title": "Routing: zones, data classes, model tiers", "kind": "index"},
+    {"id": "nav-localisation", "path": ".harness/skills/codebase-study/localisation-map.md", "title": "Per-service change-localisation map template", "kind": "map"},
+    {"id": "nav-adapters", "path": ".harness/adapters/README-adapters.md", "title": "Adapters list and conformance bench", "kind": "navigator"}
+  ]
+}

@@ -211,5 +211,34 @@ class TechDebtTest(unittest.TestCase):
         self.assertEqual(failures, [])
 
 
+class NavigationTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="hc-nav-"))
+        (self.tmp / "exists.md").write_text("x\n", encoding="utf-8")
+
+    def validate(self, entries):
+        failures: list[str] = []
+        hc.validate_navigation({"entries": entries}, self.tmp, failures)
+        return failures
+
+    def test_dead_pointer_flagged(self):
+        failures = self.validate([
+            {"id": "nav-1", "path": "missing.md", "kind": "navigator"}])
+        self.assertTrue(any("dead pointer" in f for f in failures), failures)
+
+    def test_duplicate_id_and_bad_kind_flagged(self):
+        failures = self.validate([
+            {"id": "nav-1", "path": "exists.md", "kind": "portal"},
+            {"id": "nav-1", "path": "exists.md", "kind": "index"}])
+        self.assertTrue(any("duplicate entry id" in f for f in failures), failures)
+        self.assertTrue(any("kind" in f and "portal" in f for f in failures), failures)
+
+    def test_live_entries_pass(self):
+        failures = self.validate([
+            {"id": "nav-1", "path": "exists.md", "kind": "navigator"},
+            {"id": "nav-2", "path": ".", "kind": "codegraph"}])
+        self.assertEqual(failures, [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
