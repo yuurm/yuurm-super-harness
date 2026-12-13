@@ -23,6 +23,16 @@ Rules per entry: a status is a decision — justification and owner are
 required, "we use it because we use it" is not a justification. `hold`
 without a replacement is incomplete: name what to use instead.
 
+## Evaluating before adopt (scorecard, not a phrase)
+
+`trial → adopt` requires a scored evaluation recorded with the entry —
+one justification sentence is not an evaluation. Score each axis
+(fit for the stated scope, maturity/ecosystem signals, total cost,
+migration cost and reversibility, lock-in/risk), name the evidence per
+axis (benchmarks, prior use, docs), and let the weakest axis drive the
+decision discussion. A `hold` verdict from the scorecard names the
+incumbent that stays adopt.
+
 ## How the radar executes
 
 - **Agent reminder**: new code introducing a `hold` technology is a review

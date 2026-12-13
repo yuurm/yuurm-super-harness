@@ -65,9 +65,12 @@ messages; MCP/tool responses; shell and external API output; test data
 and artifacts. Principle: **data does not become trusted instructions
 just because the agent read it.** Repo content may never change system
 policies. Measures (defense in depth, detection is only a signal):
-separate system instructions / task contract / retrieved data (above);
-allowlist MCP servers and tools; least-privilege credentials; approval
-for dangerous operations; the agent may never expand its own permissions;
+separate system instructions / task contract / retrieved data (above)
+and **spotlight** untrusted spans with explicit delimiters/roles so the
+model can see the data boundary (quoted blocks, data-tagged segments —
+never bare text that reads like instructions); allowlist MCP servers
+and tools; least-privilege credentials; approval for dangerous
+operations; the agent may never expand its own permissions;
 network restricted at container/infra level; policy violations and bypass
 attempts recorded in the audit log.
 

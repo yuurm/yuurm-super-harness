@@ -25,6 +25,10 @@ Extended fields (join on `id`):
 - `routing` — strategy/model/tools actually used (vs requested: drift is a finding).
 - `cost` — tokens, latency, cache hits.
 - `caller` — caller-context snapshot reference (who/why/constraints).
+- `context_composition` — what was actually in the window for this call:
+  token share by layer (instructions/history/memory/state/active turn),
+  retrieved chunk ids, evicted items. Context quality is measured here,
+  not assumed — drift in composition explains behavior drift.
 - `model_version` + `harness_version` — exact versions that produced the
   call (silent provider-side swaps are findings, not drift to absorb).
 - `contract_version` + `contract_hash` — approved task contract identity;
