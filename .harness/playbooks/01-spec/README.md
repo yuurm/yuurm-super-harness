@@ -20,6 +20,16 @@ Write the spec for the task.
 7. Define context scope.
 8. Define audit scope.
 
+## Greenfield variant (AX-first)
+
+For a brand-new system there is no codebase to grill against and no
+conventions to inherit — fix the agent experience before the PRD:
+feedback loops (how will anyone verify agent output in week 1?),
+conventions (naming, error shapes, test layout), module shape (first
+deep modules and their seams), and testing strategy. Only then run the
+normal grill → research → spec flow on top of that foundation.
+Brownfield work skips this variant (the existing system is the spec).
+
 ## Rules
 
 - Spec is a contract, not a suggestion.

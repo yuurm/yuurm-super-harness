@@ -223,6 +223,10 @@ accepted-without-rework share, human review minutes per task, full task
 cost (model + runner + CI + review), gate-caught defects, defects found
 after acceptance, pass^k stability. **Stop rule: if reviewing agent output
 costs more than manual development, stop or re-scope the project.**
+Flow view (Lean): split lead time into activity time vs waiting (gates,
+review queues, environments); low activity ratio indicts the system
+around the agent, not the agent. Flow metrics are learning instruments —
+never per-person rankings (ranked metrics get gamed and signals dry up).
 
 ## Report
 

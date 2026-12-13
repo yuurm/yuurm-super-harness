@@ -115,6 +115,32 @@ questions with unknown vocabulary → judged search (egress permitting);
 confidential code → graph/grep only. Record the chosen retriever in
 routing tools; switching retriever mid-task is a reroute with reason.
 
+## Advanced fetch variants (RAG practice)
+
+Query-side and corpus-side techniques, selected by evals (eval-first rule
+above decides whether each earns its complexity):
+
+- **Query rewriting / multi-query fusion**: expand one vague question into
+  several formulations (HyDE-style imagined-answer queries included),
+  retrieve per formulation, fuse rankings (reciprocal-rank style).
+  Use when single-query retrieval recall is the measured failure.
+- **Semantic caching**: cache by (normalized query embedding, corpus
+  version) — the version is part of the key; a corpus update invalidates
+  wholesale rather than serving stale answers. Cache hits still pass
+  citation check against the versioned corpus snapshot.
+- **Hierarchical retrieval (RAPTOR-class)**: summarize chunks into a tree
+  of abstractions and retrieve at the right altitude — summary level for
+  orientation questions, leaf level for exact facts. Pairs with DPR
+  (decompose/recompose) for very large corpora.
+- **Compression & pruning as an explicit step**: after fetch, prune
+  retrieved chunks to the spans that can actually support claims
+  (token-priced, logged in provenance) before injection — the budget
+  saved here is what transformation techniques spend.
+- **Self-critique gate (Self-RAG-class)**: before injection, a cheap
+  check asks whether retrieved evidence actually addresses the question;
+  insufficient → re-query with reformulated terms or refuse, never inject
+  irrelevant context hoping the model copes.
+
 ## Pipeline rules
 
 - Retrieval is on-demand, scoped, isolated by source/provenance, compressed.

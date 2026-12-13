@@ -47,6 +47,26 @@ Token price is not the task price. Measure the *effective* cost:
   before they enter context (retrieval-pipeline compression step applies
   to tool outputs, not only retrieved docs).
 
+## Flow metrics: measure the system, not the person (Lean distillation)
+
+Token cost is not the whole economics — lead time is. Track the ratio:
+
+- **Lead time** (intake → accepted) vs **activity time** (agent actually
+  working): the gap is waiting — queues for gates, human review, test
+  environments, handoffs between agents. A healthy pipeline shows a high
+  activity ratio; a low one means the system around the agent, not the
+  agent, is the bottleneck (canonical example: 23d lead, 3d activity, 13%).
+- **Visibility first**: log the four timestamps per feature (intake,
+  work started, active work finished, accepted). Waiting states that are
+  not timestamped do not exist for improvement purposes.
+- **Anti-gaming**: flow metrics are for learning, never per-person or
+  per-agent ranking — the moment a metric ranks people, signals stop
+  (people hide problems instead of surfacing them). Measure the system;
+  fix queues and handoffs, not individuals.
+- **Control charts over thresholds**: separate normal variation from real
+  signals before reacting; one bad run is weather, a shifted distribution
+  is climate. Retro (playbook 07) consumes these numbers.
+
 ## Rules
 
 - **Routing by complexity**: simple tasks use a cheaper model; complex tasks
