@@ -87,6 +87,17 @@ Two cross-cutting rules:
   until every mandatory requirement links to implementation + evidence
   (`not applicable` needs written justification).
 
+## Verified domain facts
+
+Rules rest on facts. The factual substrate — what is true about the
+domain, codebase, and tooling, with status and provenance — lives in
+the verified-fact registry (`contracts/domain-facts.json`, format and
+wiki formation in `contracts/domain-wiki.md`). A rule's `source` should
+cite fact ids where the claim is factual; facts cite the rules they
+affect via `affects`. Unsettled claims stay `[UNVERIFIED]` with a
+decay trigger, usually a research item in `state/tech-debt.json` —
+never promoted into a rule on confidence alone.
+
 ## Project rules
 
 <!-- Fill per project: one record per rule, format above. -->

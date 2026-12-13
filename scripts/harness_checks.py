@@ -61,6 +61,7 @@ REQUIRED_PATHS = [
     ".harness/skills/registry.yaml",
     ".harness/state/README.md",
     ".harness/state/feature_list.json",
+    ".harness/state/tech-debt.json",
     ".harness/state/session-handoff.md",
     ".harness/state/handoffs/README.md",
     ".harness/templates/handoff-packet.md",
@@ -87,11 +88,15 @@ REQUIRED_PATHS = [
 JSON_FILES = [
     ".harness/state/feature_list.json",
     ".harness/contracts/domain-facts.json",
+    ".harness/state/tech-debt.json",
 ]
 
 FEATURE_STATUSES = {"new", "spec", "plan", "implement", "verify", "done", "blocked", "failed"}
 
 FACT_STATUSES = {"DOC", "POC", "UNVERIFIED", "ARCH"}
+
+TECH_DEBT_STATUSES = {"open", "in-progress", "done", "waived"}
+TECH_DEBT_PRIORITIES = {"now", "next", "later"}
 
 
 def load_json(path: Path):
@@ -224,6 +229,35 @@ def validate_domain_facts(data, failures: list[str]) -> int:
     return len(facts)
 
 
+def validate_tech_debt(data, failures: list[str]) -> int:
+    """Schema for .harness/state/tech-debt.json: every open item must name
+    its research question and the trigger that will revisit it — a backlog
+    entry without a trigger is a place where debt goes to be forgotten.
+    """
+    items = (data or {}).get("items")
+    if not isinstance(items, list):
+        failures.append("tech-debt.json: 'items' must be a list")
+        return 0
+    seen: set[str] = set()
+    for i, it in enumerate(items):
+        loc = f"tech-debt.json: items[{i}]"
+        if not isinstance(it, dict):
+            failures.append(f"{loc}: must be an object")
+            continue
+        for field in ("id", "title", "area", "status", "priority", "research_question", "trigger"):
+            if field not in it:
+                failures.append(f"{loc}: missing '{field}'")
+        tid = it.get("id", "")
+        if tid in seen:
+            failures.append(f"{loc}: duplicate item id {tid!r}")
+        seen.add(tid)
+        if it.get("status") not in TECH_DEBT_STATUSES:
+            failures.append(f"{loc} ({tid}): status {it.get('status')!r} not in {sorted(TECH_DEBT_STATUSES)}")
+        if it.get("priority") not in TECH_DEBT_PRIORITIES:
+            failures.append(f"{loc} ({tid}): priority {it.get('priority')!r} not in {sorted(TECH_DEBT_PRIORITIES)}")
+    return len(items)
+
+
 # --------------------------------------------------------------------------
 # verify
 # --------------------------------------------------------------------------
@@ -268,6 +302,10 @@ def check_verify(root: Path) -> int:
     print("==> verify: domain facts schema")
     n_facts = validate_domain_facts(parsed.get(".harness/contracts/domain-facts.json"), failures)
     print(f"domain-facts: {n_facts} facts schema-valid (errors listed below, if any)")
+
+    print("==> verify: tech-debt schema")
+    n_debt = validate_tech_debt(parsed.get(".harness/state/tech-debt.json"), failures)
+    print(f"tech-debt: {n_debt} items schema-valid (errors listed below, if any)")
 
     print("==> verify: no fake-pass markers in gate scripts")
     for rel in ("scripts/verify.sh", "scripts/check-policy.sh", "scripts/eval.sh", "scripts/cost-report.sh", "scripts/verify.ps1"):

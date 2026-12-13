@@ -182,5 +182,34 @@ class DomainFactsTest(unittest.TestCase):
         self.assertEqual(failures, [])
 
 
+class TechDebtTest(unittest.TestCase):
+    def validate(self, items):
+        failures: list[str] = []
+        hc.validate_tech_debt({"items": items}, failures)
+        return failures
+
+    def test_missing_trigger_or_question_flagged(self):
+        failures = self.validate([
+            {"id": "TD-001", "title": "x", "area": "evals", "status": "open",
+             "priority": "next", "research_question": "q"}])
+        self.assertTrue(any("missing 'trigger'" in f for f in failures), failures)
+
+    def test_duplicate_id_and_bad_enums_flagged(self):
+        failures = self.validate([
+            {"id": "TD-001", "title": "x", "area": "evals", "status": "someday",
+             "priority": "whenever", "research_question": "q", "trigger": "t"},
+            {"id": "TD-001", "title": "y", "area": "evals", "status": "open",
+             "priority": "now", "research_question": "q", "trigger": "t"}])
+        self.assertTrue(any("duplicate item id" in f for f in failures), failures)
+        self.assertTrue(any("status" in f and "someday" in f for f in failures), failures)
+
+    def test_valid_items_pass(self):
+        failures = self.validate([
+            {"id": "TD-001", "title": "x", "area": "evals", "status": "open",
+             "priority": "next", "research_question": "q", "trigger": "t",
+             "linked": ["R6"]}])
+        self.assertEqual(failures, [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
