@@ -144,6 +144,9 @@ above decides whether each earns its complexity):
 ## Pipeline rules
 
 - Retrieval is on-demand, scoped, isolated by source/provenance, compressed.
+- Monitor retrieval drift: golden-query recall over time + corpus version
+  stamps on every fetch; a corpus update or recall drop reopens the
+  eval set (eval-first rule) instead of being absorbed silently.
 - Measure context cost per fetch (tokens); repeated expensive fetches are a
   FinOps finding (playbook 08), fix by indexing/caching, not by hoarding context.
 - A retriever adapter (in-memory / vector index / MCP) is implementation;

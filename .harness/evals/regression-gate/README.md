@@ -191,7 +191,9 @@ periodically; cases used for diagnostics graduate into Regression.
 Executor, reviewer, and judge are different model families or different
 harnesses. The reviewer receives contract + diff + tests + gate results —
 never the executor's report. The judge is calibrated against human scores;
-drift beyond threshold disables its verdict. The Verifier is deterministic
+drift beyond threshold disables its verdict. Calibration data is
+preference data (human-ranked good/bad outputs) — judge quality is a
+data problem before it is a model problem. The Verifier is deterministic
 CI checks, not an LLM agent.
 
 ## Two improvement loops

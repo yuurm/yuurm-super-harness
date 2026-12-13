@@ -42,6 +42,9 @@ agent writes working but unprotected code. Review against these smells
   and allow swapping same-typed fields (email ↔ phone compiles fine).
   Fix: typed value objects with validation at construction; the compiler/
   type system, not attention, prevents misuse.
+- **Stringly-typed states**: lifecycle states as free strings invite
+  invalid transitions by construction. Fix: sealed/algebraic state types
+  where only legal transitions are constructible (data-oriented design).
 - **Meaningless mutation**: generic setters (`setX`) hide *why* state
   changed and allow invalid sequences. Fix: named transitions
   (`changePhone`, `suspend`, `approve`) that encode the reason and guard

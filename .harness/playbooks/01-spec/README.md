@@ -20,6 +20,13 @@ Write the spec for the task.
 7. Define context scope.
 8. Define audit scope.
 
+## Contract attack-revise loop (before approval)
+
+Attack the draft spec/contract wording before it locks: find at least one
+loophole, ambiguous criterion, or untestable phrase; revise; then lock.
+A criterion nobody could fail is decoration — the attack is what makes
+Done checkable (task-contract Verifiability section).
+
 ## Greenfield variant (AX-first)
 
 For a brand-new system there is no codebase to grill against and no
