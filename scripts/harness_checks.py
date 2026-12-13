@@ -44,6 +44,8 @@ REQUIRED_PATHS = [
     ".harness/contracts/tool-registry.md",
     ".harness/contracts/decisions-open.md",
     ".harness/contracts/meta-harness.md",
+    ".harness/contracts/domain-wiki.md",
+    ".harness/contracts/domain-facts.json",
     ".gitlab-ci.yml",
     ".harness/contracts/secrets-model.md",
     ".harness/contracts/publish-gate.md",
@@ -84,9 +86,12 @@ REQUIRED_PATHS = [
 
 JSON_FILES = [
     ".harness/state/feature_list.json",
+    ".harness/contracts/domain-facts.json",
 ]
 
 FEATURE_STATUSES = {"new", "spec", "plan", "implement", "verify", "done", "blocked", "failed"}
+
+FACT_STATUSES = {"DOC", "POC", "UNVERIFIED", "ARCH"}
 
 
 def load_json(path: Path):
@@ -183,6 +188,42 @@ def skill_coverage_failures(root: Path) -> list[str]:
     return failures
 
 
+def validate_domain_facts(data, failures: list[str]) -> int:
+    """Schema for .harness/contracts/domain-facts.json (contracts/domain-wiki.md).
+
+    [DOC]/[POC] claims must be auditable: source + verified_at required.
+    [UNVERIFIED] claims must carry a decay_trigger naming what settles them.
+    """
+    facts = (data or {}).get("facts")
+    if not isinstance(facts, list):
+        failures.append("domain-facts.json: 'facts' must be a list")
+        return 0
+    seen: set[str] = set()
+    for i, f in enumerate(facts):
+        loc = f"domain-facts.json: facts[{i}]"
+        if not isinstance(f, dict):
+            failures.append(f"{loc}: must be an object")
+            continue
+        for field in ("id", "claim", "scope", "status"):
+            if field not in f:
+                failures.append(f"{loc}: missing '{field}'")
+        fid = f.get("id", "")
+        if fid in seen:
+            failures.append(f"{loc}: duplicate fact id {fid!r}")
+        seen.add(fid)
+        status = f.get("status")
+        if status not in FACT_STATUSES:
+            failures.append(f"{loc} ({fid}): status {status!r} not in {sorted(FACT_STATUSES)}")
+        if status in ("DOC", "POC"):
+            if not f.get("source"):
+                failures.append(f"{loc} ({fid}): [{status}] requires a non-empty 'source'")
+            if not f.get("verified_at"):
+                failures.append(f"{loc} ({fid}): [{status}] requires 'verified_at'")
+        if status == "UNVERIFIED" and not f.get("decay_trigger"):
+            failures.append(f"{loc} ({fid}): [UNVERIFIED] requires a 'decay_trigger'")
+    return len(facts)
+
+
 # --------------------------------------------------------------------------
 # verify
 # --------------------------------------------------------------------------
@@ -223,6 +264,10 @@ def check_verify(root: Path) -> int:
             if f.get("status") not in FEATURE_STATUSES:
                 failures.append(f"feature_list.json: features[{i}] status {f.get('status')!r} not in {sorted(FEATURE_STATUSES)}")
         print(f"feature_list: {len(features)} features schema-valid")
+
+    print("==> verify: domain facts schema")
+    n_facts = validate_domain_facts(parsed.get(".harness/contracts/domain-facts.json"), failures)
+    print(f"domain-facts: {n_facts} facts schema-valid (errors listed below, if any)")
 
     print("==> verify: no fake-pass markers in gate scripts")
     for rel in ("scripts/verify.sh", "scripts/check-policy.sh", "scripts/eval.sh", "scripts/cost-report.sh", "scripts/verify.ps1"):

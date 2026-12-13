@@ -1,0 +1,28 @@
+{
+  "facts": [
+    {
+      "id": "DF-001",
+      "claim": "Model output quality degrades as input context grows, through distractors and low query-fact similarity, well before the window is full",
+      "scope": "context management",
+      "status": "DOC",
+      "source": "contracts/memory-layers.md (Context rot and the attention budget)",
+      "verified_at": "2026-12-13",
+      "verified_by": "primary-source review of long-context degradation studies, 2026-12",
+      "affects": [],
+      "decay_trigger": "adoption of a new model tier for long-horizon work",
+      "supersedes": null
+    },
+    {
+      "id": "DF-002",
+      "claim": "The effective (reliably usable) context budget per model tier in our contour is unknown",
+      "scope": "context management",
+      "status": "UNVERIFIED",
+      "source": "",
+      "verified_at": null,
+      "verified_by": "",
+      "affects": [],
+      "decay_trigger": "TD-004 research item completes (per-tier degradation curve measured)",
+      "supersedes": null
+    }
+  ]
+}

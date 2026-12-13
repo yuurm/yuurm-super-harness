@@ -149,5 +149,38 @@ class SkillCoverageTest(unittest.TestCase):
         self.assertEqual(hc.skill_coverage_failures(self.tmp), [])
 
 
+class DomainFactsTest(unittest.TestCase):
+    def validate(self, facts):
+        failures: list[str] = []
+        hc.validate_domain_facts({"facts": facts}, failures)
+        return failures
+
+    def test_doc_without_source_flagged(self):
+        failures = self.validate([
+            {"id": "DF-001", "claim": "x", "scope": "s", "status": "DOC",
+             "source": "", "verified_at": "2026-01-01"}])
+        self.assertTrue(any("requires a non-empty 'source'" in f for f in failures), failures)
+
+    def test_unverified_without_trigger_flagged(self):
+        failures = self.validate([
+            {"id": "DF-002", "claim": "x", "scope": "s", "status": "UNVERIFIED"}])
+        self.assertTrue(any("requires a 'decay_trigger'" in f for f in failures), failures)
+
+    def test_duplicate_id_and_bad_status_flagged(self):
+        failures = self.validate([
+            {"id": "DF-001", "claim": "x", "scope": "s", "status": "OTHER"},
+            {"id": "DF-001", "claim": "y", "scope": "s", "status": "ARCH"}])
+        self.assertTrue(any("duplicate fact id" in f for f in failures), failures)
+        self.assertTrue(any("not in" in f and "OTHER" in f for f in failures), failures)
+
+    def test_valid_facts_pass(self):
+        failures = self.validate([
+            {"id": "DF-001", "claim": "x", "scope": "s", "status": "DOC",
+             "source": "contracts/x.md", "verified_at": "2026-01-01"},
+            {"id": "DF-002", "claim": "y", "scope": "s", "status": "UNVERIFIED",
+             "decay_trigger": "TD-001 completes"}])
+        self.assertEqual(failures, [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
