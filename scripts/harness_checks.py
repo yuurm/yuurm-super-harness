@@ -25,6 +25,7 @@ from pathlib import Path
 # Scaffold contract: paths every instantiated project must contain.
 # --------------------------------------------------------------------------
 REQUIRED_PATHS = [
+    "LICENSE",
     "AGENTS.md",
     ".harness/AGENTS.md",
     ".harness/playbooks/01-spec/README.md",
@@ -48,6 +49,7 @@ REQUIRED_PATHS = [
     ".harness/contracts/domain-facts.json",
     ".harness/contracts/navigation.md",
     ".harness/contracts/navigation.json",
+    ".harness/contracts/licenses.md",
     ".gitlab-ci.yml",
     ".harness/contracts/secrets-model.md",
     ".harness/contracts/publish-gate.md",

@@ -23,7 +23,7 @@ from pathlib import Path
 SOURCE_ROOT = Path(__file__).resolve().parent.parent
 
 COPY_DIRS = [".harness", "scripts", "hooks"]
-COPY_FILES = [".github/workflows/verify.yml", ".gitlab-ci.yml", "hooks/commit-msg"]
+COPY_FILES = [".github/workflows/verify.yml", ".gitlab-ci.yml", "hooks/commit-msg", "LICENSE"]
 EXCLUDE_NAMES = {".git", "__pycache__", ".idea"}
 EXCLUDE_RELPATHS = {Path(".harness/contracts/research")}  # vendored course notes
 

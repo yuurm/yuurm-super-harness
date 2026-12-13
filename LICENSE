@@ -1,0 +1,12 @@
+Yuurm Super Harness — internal use.
+
+All rights reserved. This scaffold (contracts, playbooks, templates,
+skills, scripts, and documentation in this repository) is proprietary
+and intended for internal use only. No license is granted for external
+distribution, publication, or redistribution without written permission
+of the owner.
+
+Third-party components are used only as recorded in
+`.harness/contracts/licenses.md`; that registry, not this file, governs
+their individual terms. Where a vendored copy exists, its license text
+and notices travel with the copy.
