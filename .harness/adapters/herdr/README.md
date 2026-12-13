@@ -1,7 +1,9 @@
 # Herdr adapter (optional execution runtime)
 
 Herdr adapter — an optional execution runtime on top of your existing CLIs
-(herdrdev/herdr, Apache-2.0, Rust): an agent-aware terminal multiplexer.
+(canonical repo ogulcancelik/herdr, Rust; license AGPL/commercial —
+legal decision pending before corporate use, see
+`.harness/contracts/decisions-open.md` R4): an agent-aware multiplexer.
 This is **not part of the scaffold core and not required**: without herdr all contracts work
 (file handoff, headless CLI). Herdr is transport and supervision of parallel sessions,
 not the brain: rules, contracts and gates stay in .harness/.
