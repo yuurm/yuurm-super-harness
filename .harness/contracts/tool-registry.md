@@ -18,6 +18,9 @@ contour; [POC] = actually run here; [DECISION] = needs an owner decision.
 | Judged semantic search (Jev-class) | [DOC] | Behavior search via external judge | Chunks leave the perimeter — allowlist or local judge only |
 | Terminal agent multiplexer (herdr-class) | [DECISION] | Agent-aware panes, socket API | License is AGPL/commercial (canonical repo differs from early links) — legal decision before any corporate use |
 
+| Code-navigation MCP (LSP-backed) | [DOC] | Symbol-level navigation over MCP | Tool/file permissions per contour; index stays local |
+| Documentation MCP (versioned library docs) | [DOC] | Pinned-version library documentation lookup | Pin versions and allowed domains; read-only by design |
+
 Rule: a tool enters the registry as [DOC] from docs alone, earns [POC]
 only by running here, and drops to [UNVERIFIED] when a claim cannot be
 checked against a primary source.

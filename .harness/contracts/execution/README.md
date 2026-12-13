@@ -195,6 +195,10 @@ Same prompt, two harnesses — the mode is an execution-layer choice:
 - Human effort concentrates at the ends: brief/spec/plan before,
   QA/review after. AFK does not remove the publish gate — receipts still
   decide completion per iteration (publish-gate.md).
+- **Scheduled AFK**: unattended recurrence (nightly batches, weekend
+  runs) runs through CI schedules with the same completion marker,
+  iteration cap, and sandbox. The schedule is infra configuration owned
+  by humans — agents never widen their own recurrence.
 
 ## Task lifecycle states
 

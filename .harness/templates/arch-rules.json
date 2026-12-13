@@ -1,0 +1,14 @@
+{
+  "$comment": "Architecture rules registry (template). One rule per architectural invariant; a check-arch runner (static/import-graph/tests) enforces them in CI. Promotion rule: every architecture finding from code review becomes a rule here in the same change. Fields: id, description, check (mechanism), expect (pass condition), what (violation text), why (rationale), fix (agent-actionable next step).",
+  "rules": [
+    {
+      "id": "arch-001",
+      "description": "Domain layer must not import transport types",
+      "check": "import-graph",
+      "expect": "no dependency edge from domain packages to transport packages",
+      "what": "domain module imports a transport type",
+      "why": "transport churn must not ripple into domain logic; seams stay replaceable",
+      "fix": "move the type behind a domain port interface in the domain module and adapt at the boundary"
+    }
+  ]
+}

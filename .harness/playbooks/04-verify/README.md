@@ -26,8 +26,12 @@ every time: dependency rules between layers/modules, forbidden imports,
 public-surface rules. Treat "fitness functions" as an extension point of
 `scripts/harness_checks.py` verify: project-declared rules (allowed edges
 between components from the C4 map) evaluated over the static graph.
-Until implemented, the reviewer prompts + codebase-study audit carry this
-check manually — record it as a known gap, not as covered.
+Rule format: `templates/arch-rules.json` (id/description/check/expect/
+what/why/fix). Promotion rule: every architecture finding from review
+becomes a rule there in the same change — review catches once, the rule
+catches forever. Until a runner exists in the project, the reviewer
+prompts + codebase-study audit carry this check manually — record it as
+a known gap, not as covered.
 
 ## Rules
 
