@@ -43,6 +43,7 @@ REQUIRED_PATHS = [
     ".harness/contracts/platforms.md",
     ".harness/contracts/tool-registry.md",
     ".harness/contracts/decisions-open.md",
+    ".harness/contracts/meta-harness.md",
     ".gitlab-ci.yml",
     ".harness/contracts/secrets-model.md",
     ".harness/contracts/publish-gate.md",
