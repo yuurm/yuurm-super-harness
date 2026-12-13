@@ -6,6 +6,10 @@
 ```yaml
 id: task-001
 type: implement        # spec | plan | implement | verify | build | review | deploy | evals | finops
+risk_level: R1         # R0 docs/tests/refactor | R1 services | R2 ledger/EOD/schema (no autonomy in MVP)
+version: 1
+contract_hash: ""      # SHA-256 once Approved; immutable afterwards, written to trace
+owners: { author: <...>, domain: <...>, technical: <...>, acceptor: <not the author> }
 input:
   spec: <path-to-spec.md>
   constraints: []
