@@ -1,5 +1,10 @@
 Yuurm Super Harness — internal use.
 
+Copyright (c) 2026 Yuurm. The copyright holder is the sole owner of
+all rights in this work; no co-authors or third-party contributors
+hold rights in the scaffold's own content (third-party components are
+recorded separately in `.harness/contracts/licenses.md`).
+
 All rights reserved. This scaffold (contracts, playbooks, templates,
 skills, scripts, and documentation in this repository) is proprietary
 and intended for internal use only. No license is granted for external
