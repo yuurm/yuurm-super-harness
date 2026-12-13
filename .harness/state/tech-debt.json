@@ -8,7 +8,9 @@
       "priority": "next",
       "research_question": "Which matrix probes (resume, policy verdicts, confinement honesty, trace fields) are automatable headless per harness, and what fixtures do they need?",
       "trigger": "first adapter or harness version bump in a pilot project",
-      "linked": ["contracts/meta-harness.md"]
+      "linked": [
+        "contracts/meta-harness.md"
+      ]
     },
     {
       "id": "TD-002",
@@ -18,7 +20,10 @@
       "priority": "later",
       "research_question": "Which fleet runtime candidate (if any) passes the conformance bench in our contour, and can the placeholder-credential proxy run on the contour sandbox backend?",
       "trigger": "decision R6 (contracts/decisions-open.md) is scheduled",
-      "linked": ["R6", "contracts/secrets-model.md"]
+      "linked": [
+        "R6",
+        "contracts/secrets-model.md"
+      ]
     },
     {
       "id": "TD-003",
@@ -28,7 +33,10 @@
       "priority": "next",
       "research_question": "On a fixed domain question set: wiki-only vs wiki+raw-sources vs direct retrieval — scores and total cost including ingest and lint?",
       "trigger": "first project proposes a synthesized wiki layer over corporate docs",
-      "linked": ["contracts/retrieval-pipeline.md", "contracts/domain-wiki.md"]
+      "linked": [
+        "contracts/retrieval-pipeline.md",
+        "contracts/domain-wiki.md"
+      ]
     },
     {
       "id": "TD-004",
@@ -38,7 +46,10 @@
       "priority": "next",
       "research_question": "At what input sizes do internal tasks degrade per tier (distractors, low-similarity facts), and what per-layer budgets follow?",
       "trigger": "adoption of a new model tier for long-horizon work (settles DF-002)",
-      "linked": ["DF-002", "contracts/memory-layers.md"]
+      "linked": [
+        "DF-002",
+        "contracts/memory-layers.md"
+      ]
     },
     {
       "id": "TD-005",
@@ -48,7 +59,10 @@
       "priority": "later",
       "research_question": "What prediction format (fix targets, regression risks) is gradeable from the next round deltas without extra tooling?",
       "trigger": "harness changes accumulate enough for attribution to matter (several releases)",
-      "linked": ["contracts/meta-harness.md", "evals/regression-gate/README.md"]
+      "linked": [
+        "contracts/meta-harness.md",
+        "evals/regression-gate/README.md"
+      ]
     },
     {
       "id": "TD-006",
@@ -58,7 +72,9 @@
       "priority": "later",
       "research_question": "Which declared tools are never or rarely called per harness, and does removing them measurably cut cost or errors?",
       "trigger": "first harness ablation round in a pilot project",
-      "linked": ["contracts/meta-harness.md"]
+      "linked": [
+        "contracts/meta-harness.md"
+      ]
     },
     {
       "id": "TD-007",
@@ -68,7 +84,25 @@
       "priority": "now",
       "research_question": "Which facts does each mandatory domain invariant rest on, and which of them are currently UNVERIFIED?",
       "trigger": "first pilot project adoption of the scaffold",
-      "linked": ["DF-001", "contracts/domain-wiki.md", "contracts/business-rules.md"]
+      "linked": [
+        "DF-001",
+        "contracts/domain-wiki.md",
+        "contracts/business-rules.md"
+      ]
+    },
+    {
+      "id": "TD-008",
+      "title": "Evaluate indexed codegraph adapter (POC) against grep baseline in a pilot codebase",
+      "area": "retrieval",
+      "status": "open",
+      "priority": "next",
+      "research_question": "Does the codegraph bench pass (freshness lag, resident-context footprint on long sessions, blast-radius accuracy vs grep), and at what codebase size does it pay off?",
+      "trigger": "first pilot project with a large unfamiliar codebase",
+      "linked": [
+        "contracts/navigation.md",
+        "contracts/retrieval-pipeline.md",
+        "TD-001"
+      ]
     }
   ]
 }
