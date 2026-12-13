@@ -1,0 +1,23 @@
+# Tool registry
+
+Verified tooling candidates around the harness, with status discipline:
+every row is a claim about an external tool, so it carries a status label
+(see status marking in `.harness/AGENTS.md` Contracts). [DOC] = checked
+against docs/releases at adoption time — never proof it runs in *our*
+contour; [POC] = actually run here; [DECISION] = needs an owner decision.
+
+| Tool | Status | Confirmed | Risks / requirements |
+|---|---|---|---|
+| Meta-harness orchestrator (Omnigent-class) | [DOC] | Sits above multiple agent CLIs; managed sessions/runners | Pilot only: pin version ≥ fixed release, forbid `sandbox: none`, set runner workspace explicitly, no untrusted shared bundles, CVE scan in CI. Runner advisories included RCE via shared bundles — treat as high-risk until hardened |
+| Agent protocol (ACP-class) | [DOC] | Registry + editor/agent support exists | Feature parity across agents not guaranteed; check added MCP tools don't silently widen rights [POC required] |
+| Trace/eval store (Langfuse-class) | [DOC] | Self-hostable, OTel-compatible | Z1 only, role-based access, retention + masking decisions |
+| Trace analysis for retro (HALO-class) | [DOC] | OTel traces, report for coding agent | Vendor-reported gains are not independent verification; usable against internal endpoint |
+| Eval runner (Promptfoo-class) | [DOC] | Evals + CI integration | Vendor risk: pin version, keep graders independent of the package |
+| Model providers | [DOC] | API models change silently (retired versions reroute) | Pin exact version per trace; evals need self-host or pin; no independent benchmarks assumed |
+| Indexed code graph MCP (CodeGraph-class) | [DOC] | AST graph + call paths + blast radius, local | Resident-context cost on long sessions (retrieval-pipeline) |
+| Judged semantic search (Jev-class) | [DOC] | Behavior search via external judge | Chunks leave the perimeter — allowlist or local judge only |
+| Terminal agent multiplexer (herdr-class) | [DECISION] | Agent-aware panes, socket API | License is AGPL/commercial (canonical repo differs from early links) — legal decision before any corporate use |
+
+Rule: a tool enters the registry as [DOC] from docs alone, earns [POC]
+only by running here, and drops to [UNVERIFIED] when a claim cannot be
+checked against a primary source.

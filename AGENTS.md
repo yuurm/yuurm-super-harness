@@ -75,6 +75,7 @@ If a tool or model is useful, put it in an adapter, not in the contract zones.
 - Holdout separate from baseline. Do not use mock as baseline.
 - Decision record + trigger for each significant decision.
 - C4 at context/container/component — map of the case, not stack.
+- Claim status labels: **[DOC]** verified by sources, **[POC]** verified by running here, **[UNVERIFIED]** unchecked, **[ARCH]** recommendation, **[DECISION]** needs owner. Unlabeled factual claims are opinions.
 
 ## Language note
 

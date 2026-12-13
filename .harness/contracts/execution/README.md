@@ -196,6 +196,43 @@ Same prompt, two harnesses — the mode is an execution-layer choice:
   QA/review after. AFK does not remove the publish gate — receipts still
   decide completion per iteration (publish-gate.md).
 
+## Task lifecycle states
+
+Canonical lifecycle (feature_list statuses are a projection of this):
+
+```
+CREATED → CONTRACT_APPROVED → PLANNED → RUNNING → VERIFYING → REVIEWING
+        → AWAITING_HUMAN → ACCEPTED
+VERIFYING/REVIEWING → REWORK (iteration-limited) → RUNNING
+AWAITING_HUMAN → REJECTED
+any active state → FAILED | TIMEOUT | CANCELLED
+```
+
+Re-runs are idempotent by task key + contract version, never by repeating
+the chain blindly. Every transition is an audit event.
+
+## Harness failures (protect the harness itself)
+
+| Failure | Protection |
+|---|---|
+| Hung/wedged agent | timeout + heartbeat + cancel |
+| Cost blowout | per-task token/budget limits |
+| Tool/server errors | bounded retry, circuit breaker, deterministic refusal |
+| Runner crash | resume from persisted state (session durability above) |
+| Duplicate task | idempotency key |
+| Worktree conflict | isolation + merge verification |
+| Lost trace | reliable append-first recording; no completion without trace |
+| Silent model swap | pinned version recorded in every trace |
+
+Runner cancel/recovery semantics are an owner decision (see open
+decisions registry, contracts/decisions-open.md) — until decided, cancel
+means: stop accepting new calls, finish-or-rollback the in-flight
+transaction, record the outcome.
+
+Routing order is fixed: data zone/class first (deterministic), then task
+type, then cost/reliability. Past run outcomes may never move closed
+code into a more external contour.
+
 ## Not goals
 
 - Do not provide a concrete LLM/orchestrator/runner in the zones.

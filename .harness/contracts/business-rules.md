@@ -60,6 +60,30 @@ agent writes working but unprotected code. Review against these smells
 Each smell found maps to a rule record above or is recorded as tech debt in
 `.harness/state/` — audit findings are not left in chat.
 
+## Domain invariant map (template — fill per domain)
+
+Invariants are eval cases and gates, not wishes. The Domain Owner fixes
+the mandatory list per task type; each row gets a verification mechanism.
+
+| Area | Invariant shape | Verify by |
+|---|---|---|
+| Dates & periods | business date ≠ system date; backdated ops; period close; recovery after crash | scenario tests with controlled business date |
+| Accounting-ish effects | debit = credit; no duplicates; balances match turnovers; reprocessing changes nothing; closed-period posts refused | SQL assertions, reconciliation |
+| Calculations | rounding/kopecks rules, interest/penalties/fees, partial & early repayment distribution, multi-currency | golden dataset, property-based tests |
+| Messaging | at-least-once delivery, duplicates, idempotency keys, transactional outbox, event order | redelivery + crash-between-write-and-send tests |
+| Concurrency | two instances never process one operation; no lost updates or double charges; retry/backoff; deadlock behavior | concurrency integration tests; DB unique constraints as last line |
+| Control | author ≠ approver; requirement → test → posting traceability; period closure | process + audit, not tests alone |
+
+Two cross-cutting rules:
+
+- **DB-level idempotency is the last line**: application-level checks are
+  bypassable by crashes/concurrency — unique constraints + stable business
+  operation keys + outbox decide. Never rely on Java-side checks alone.
+- **Traceability chain**: requirement → contract → code change → test →
+  business event → accounting effect. A finished feature is not closed
+  until every mandatory requirement links to implementation + evidence
+  (`not applicable` needs written justification).
+
 ## Project rules
 
 <!-- Fill per project: one record per rule, format above. -->

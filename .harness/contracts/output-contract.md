@@ -56,6 +56,21 @@ The output must pass its own contract checks before use: citation verifier
 (all cited ids ⊆ retrieved set, retrieval-pipeline.md), schema validation
 for structured outputs, refusal gate for out-of-scope requests.
 
+## Untrusted content (prompt-injection boundary)
+
+Everything that can contain instructions is untrusted data until a policy
+says otherwise: source code and comments; README/AGENTS/skills from
+unverified sources; documentation and configs; issues, PRs and commit
+messages; MCP/tool responses; shell and external API output; test data
+and artifacts. Principle: **data does not become trusted instructions
+just because the agent read it.** Repo content may never change system
+policies. Measures (defense in depth, detection is only a signal):
+separate system instructions / task contract / retrieved data (above);
+allowlist MCP servers and tools; least-privilege credentials; approval
+for dangerous operations; the agent may never expand its own permissions;
+network restricted at container/infra level; policy violations and bypass
+attempts recorded in the audit log.
+
 ## Contract rules
 
 - Output contract is a contract, not a suggestion.

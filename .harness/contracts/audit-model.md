@@ -25,6 +25,20 @@ Extended fields (join on `id`):
 - `routing` — strategy/model/tools actually used (vs requested: drift is a finding).
 - `cost` — tokens, latency, cache hits.
 - `caller` — caller-context snapshot reference (who/why/constraints).
+- `model_version` + `harness_version` — exact versions that produced the
+  call (silent provider-side swaps are findings, not drift to absorb).
+- `contract_version` + `contract_hash` — approved task contract identity;
+  pass/fail is judged against this hash, never a moved target.
+
+## Trace storage
+
+Traces contain code and business rules — they are sensitive at the
+corporate contour level (Z1 in routing.yaml): role-based access, masking
+of secrets/PII, append-only retention, audit of trace reads, retention
+period set by owner decision. Event format follows the OpenTelemetry
+shape so stores are swappable. Full transcripts are kept only where
+retention policy allows; otherwise redacted structured reports + input
+packet hashes. A task cannot complete without its trace record.
 
 ## Model rules
 
