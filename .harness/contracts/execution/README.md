@@ -143,6 +143,23 @@ A run must survive being killed — including mid-tool-call:
   around either — a child with wider rights than the parent is a defect.
 - Killed-run artifacts are evidence, not garbage: the partial log feeds
   the run card's blind-spot statement and the compound loop.
+- **Initializer duties** (first session of long or multi-session work):
+  write the feature list as machine-readable state (one entry per
+  end-to-end feature, verification steps, `passes` flag initially
+  false), a one-command boot/smoke script, a progress log, and an
+  initial commit. Later sessions may flip `passes` only after actually
+  verifying the feature end-to-end — editing the criteria themselves is
+  a contract change, never an in-session convenience (JSON state is
+  used precisely because it is harder to casually rewrite than prose).
+- **Session start ritual** (every session, cheap on purpose): confirm
+  the working directory boundary → read progress log + recent git log →
+  read the feature list → boot the app/service and run the smoke path
+  *before* new work (a broken inherited state gets fixed first, not
+  built upon) → pick exactly one feature/task.
+- **Clean-state ending**: end every session with committed work,
+  descriptive commit messages, and a progress entry a fresh agent can
+  act on. Half-implemented, undocumented state is the single largest
+  source of next-session waste.
 
 ## Permission modes by channel
 

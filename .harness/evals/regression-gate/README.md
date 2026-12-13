@@ -196,6 +196,22 @@ preference data (human-ranked good/bad outputs) — judge quality is a
 data problem before it is a model problem. The Verifier is deterministic
 CI checks, not an LLM agent.
 
+Two operational consequences [DOC]:
+
+- **Sprint contract before code**: for chunked autonomous work, generator
+  and evaluator negotiate the testable definition of done for the chunk
+  *before* implementation, then iterate against it. The contract is the
+  bridge between a high-level spec and verifiable behavior; without it
+  the evaluator can only grade vibes after the fact.
+- **Evaluator skepticism is tuned, not assumed**: a fresh evaluator
+  praises mediocre work and talks itself out of real findings. Tune it
+  by reading its logs, finding where its judgment diverged from human
+  judgment, and patching the criteria — several rounds are normal.
+  Its cost is justified only beyond the boundary where the current
+  model is reliable solo; re-test that boundary per model tier (every
+  harness component encodes an assumption about what the model cannot
+  do alone, and assumptions expire).
+
 ## Two improvement loops
 
 |  | Prompt-level | Infra-level |
